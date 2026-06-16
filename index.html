@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Dictionary ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Georgia, serif;
+background:linear-gradient(135deg,#ffe6ee,#fff8fb);
+min-height:100vh;
+overflow-x:hidden;
+padding:30px;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+text-align:center;
+}
+
+h1{
+font-size:4rem;
+color:#d94f7d;
+margin-top:20px;
+}
+
+.volume{
+font-size:1.2rem;
+color:#666;
+margin-top:10px;
+}
+
+.intro{
+max-width:700px;
+margin:30px auto;
+line-height:1.8;
+color:#555;
+font-size:1.1rem;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(80px,1fr));
+gap:18px;
+max-width:700px;
+margin:40px auto;
+}
+
+.letter{
+height:80px;
+width:80px;
+border-radius:50%;
+border:none;
+background:white;
+font-size:28px;
+font-weight:bold;
+cursor:pointer;
+margin:auto;
+box-shadow:0 6px 15px rgba(0,0,0,0.15);
+transition:all 0.25s ease;
+}
+
+.letter:hover{
+transform:translateY(-5px) scale(1.08);
+}
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.45);
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.popup-content{
+background:white;
+padding:35px;
+border-radius:25px;
+max-width:600px;
+width:95%;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.popup h2{
+font-size:2rem;
+color:#d94f7d;
+margin-bottom:15px;
+}
+
+.popup p{
+line-height:1.8;
+font-size:1.1rem;
+white-space:pre-line;
+}
+
+.close{
+margin-top:20px;
+padding:12px 22px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+background:#ffd9e6;
+font-size:1rem;
+}
+
+.footer{
+margin-top:60px;
+padding:30px;
+line-height:2;
+color:#555;
+max-width:800px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.hearts{
+position:fixed;
+font-size:20px;
+animation:float 8s linear infinite;
+opacity:.4;
+pointer-events:none;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-100px);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>The Dictionary ❤️</h1>
+
+<div class="intro">
+Impressive words 
+that i never knew 
+existed 
+at all. 
+<br><br>
+Click a letter to begin. ❤️
+</div>
+
+<div class="grid" id="letters"></div>
+
+<div class="footer">
+thank you for the last months including the most special 26 word day.
+
+<br><br>
+
+Happy Months ❤️
+</div>
+
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-content">
+<h2 id="title"></h2>
+<p id="text"></p>
+<button class="close" onclick="closePopup()">Close ❤️</button>
+</div>
+</div>
+
+<script>
+
+const entries = {
+
+A:`A1 (you are)
+
+Ardently adore you ❤️`,
+
+B:`Boink you
+
+A phrase used excessively and with great enthusiasm.`,
+
+C:`Cutie
+
+Calling upon a "good morning beautiful" ❤️`,
+
+D:`Drowning in love ❤️`,
+
+E:`Eagerly texting you
+
+Ever since our call, it's been evermore, ever-so-much smiling ❤️`,
+
+F:`Froth of love you
+
+Frankly love you ❤️`,
+
+G:`Going away?
+
+Please avoid and stay close ❤️`,
+
+H:`Honestly love you
+
+Hung curd ❤️`,
+
+I:`I love you
+
+I miss you
+
+I call? ❤️`,
+
+J:`Jubilant awakenings sweetie
+
+Just you are best
+
+I am also ❤️`,
+
+K:`Keep loving you
+
+Knewingly mentioned ❤️`,
+
+L:`Lots of loving you
+
+Lush life
+
+Don't need to worry
+
+Always be chillax
+
+And lover, without you lurking ❤️`,
+
+M:`My oh my
+
+Made with love ❤️`,
+
+N:`Night is over, good morning
+
+Notty
+
+Novelty
+
+Love you ❤️`,
+
+O:`Our love will make you victorious
+
+Our love
+
+Have you had food?
+
+Order ice cream shall I? ❤️`,
+
+P:`Pawsome day ahead
+
+Perrty love you
+
+Preaching you to say more ❤️`,
+
+Q:`Quack
+
+Quietly pass aao
+
+Qualified for a good loving, you are
+
+Questioning me ❤️`,
+
+R:`Raaa
+
+Rats
+
+ROFL
+
+Right away finish exams and come to Chennai
+
+Ratatouille ❤️`,
+
+S:`Straight up superb morning
+
+Serenely love you ❤️`,
+
+T:`Trails and tribulations
+
+Thriving over why you are utilising my emoticon ❤️`,
+
+U:`Utilised sleep, just got up
+
+Ushering myself to shower
+
+Undoubtedly only from you
+
+Unfurling in gym ❤️`,
+
+V:`Viral you first
+
+Vigilante
+
+Vast love for you ❤️`,
+
+W:`Walthoumously sorry
+
+Withering heads
+
+What the hell, I thought I made you ROFL
+
+Wildlife
+
+The gift has been delivered ❤️`,
+
+X:`Xylem
+
+Xerox
+
+I am already sleep texting you with closed eyes
+
+Xylophone
+
+Xxxx
+
+Xyz goodnight
+
+Xoxo love you
+
+Xymen
+
+Xaaah ❤️`,
+
+Y:`Yo, where are you?
+
+Yodel's model why?
+
+Yearning ❤️`,
+
+Z:`Zzzz
+
+Zile of love
+
+Zuuupp ❤️`
+};
+
+const container = document.getElementById("letters");
+
+Object.keys(entries).forEach(letter => {
+
+const button = document.createElement("button");
+
+button.className = "letter";
+button.innerText = letter;
+
+button.onclick = () => {
+document.getElementById("title").innerText = letter;
+document.getElementById("text").innerText = entries[letter];
+document.getElementById("popup").style.display = "flex";
+};
+
+container.appendChild(button);
+
+});
+
+function closePopup(){
+document.getElementById("popup").style.display = "none";
+}
+
+for(let i=0;i<25;i++){
+
+let heart=document.createElement("div");
+
+heart.className="hearts";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(5+Math.random()*8)+"s";
+
+heart.style.fontSize=(15+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
